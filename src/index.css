@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Pink palette — mirrors the Tailwind colors used in components */
+  --color-pink-50:   #fdf2f8;
+  --color-pink-100:  #fce7f3;
+  --color-pink-200:  #fbcfe8;
+  --color-pink-300:  #f9a8d4;
+  --color-pink-400:  #f472b6;
+  --color-pink-500:  #ec4899;
+  --color-pink-600:  #db2777;
+  --color-rose-50:   #fff1f2;
+  --color-rose-100:  #ffe4e6;
+
+  /* Typography */
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --navbar-height: 4rem;        /* matches h-16 in Navbar */
+  --page-max-width: 42rem;      /* max-w-2xl — used across all page wrappers */
+  --page-padding: 1rem;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-navbar: 0 1px 6px 0 rgb(236 72 153 / 0.08);
+
+  /* Timing */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+}
+
+/* ── Box-sizing reset ────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Base body ───────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1f2937;              /* gray-800 */
+  background-color: var(--color-rose-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Text selection ──────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-pink-200);
+  color: #9d174d;              /* pink-800 */
+}
+
+/* ── Custom scrollbar (Chrome / Safari / Edge) ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-rose-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-pink-300);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-pink-400);
+}
+
+/* ── Focus-visible ring ──────────────────────────────────────────────────── */
+/* Only shows when navigating by keyboard, not on mouse click.               */
+:focus-visible {
+  outline: 2px solid var(--color-pink-500);
+  outline-offset: 2px;
+}
+
+/* Remove default focus ring on mouse interactions (Tailwind handles rest)   */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Images & media ──────────────────────────────────────────────────────── */
+img,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Buttons & inputs base ───────────────────────────────────────────────── */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   KEYFRAME ANIMATIONS
+   Used by App.css utility classes + component inline styles.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Page / card entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle scale-in for modals / overlays */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Spinner used in loading states */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Loading emoji bounce */
+@keyframes bounceSoft {
+  0%, 100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(-18px);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* Progress bar fill shimmer */
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+
+/* Streak counter pop */
+@keyframes popIn {
+  0%   { transform: scale(0.85); opacity: 0; }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+/* Saved confirmation flash */
+@keyframes flashGreen {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* ── Reduced-motion: respect user preference ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
