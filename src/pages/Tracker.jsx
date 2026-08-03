@@ -125,15 +125,19 @@ export default function Tracker() {
   // ─── No routine yet ─────────────────────────────────────────────────────────
   if (!routine) {
     return (
-      <div className="min-h-screen bg-rose-50 flex flex-col items-center justify-center text-center px-4">
-        <div className="text-5xl mb-4">📋</div>
-        <p className="text-gray-600 mb-6 text-lg">You don't have a routine yet.</p>
-        <button
-          onClick={() => navigate('/quiz')}
-          className="bg-pink-500 hover:bg-pink-600 text-white px-8 py-3 rounded-full font-semibold transition"
-        >
-          Take the Quiz
-        </button>
+      <div className="min-h-screen bg-gradient-to-b from-[#fffafc] via-[#fff7f3] to-[#f7f2ee] px-4 py-8">
+        <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center justify-center">
+          <div className="w-full rounded-[30px] border border-[#f2e2e8] bg-white/90 p-8 text-center shadow-[0_20px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm">
+            <div className="mb-4 text-5xl">📋</div>
+            <p className="mb-6 text-lg font-medium text-[#4a3b40]">You don't have a routine yet.</p>
+            <button
+              onClick={() => navigate('/quiz')}
+              className="rounded-full bg-gradient-to-r from-pink-500 to-pink-400 px-8 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(236,72,153,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:from-pink-600 hover:to-pink-500 active:scale-[0.99]"
+            >
+              Take the Quiz
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -142,54 +146,57 @@ export default function Tracker() {
   const nightSteps   = routine?.evening || routine?.night || [];
 
   return (
-    <div className="min-h-screen bg-rose-50 px-4 py-8">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-b from-[#fffafc] via-[#fff7f3] to-[#f7f2ee] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-6">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#b3959f]">
+            Progress Tracker
+          </span>
+          <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#4a3b40] sm:text-[2rem]">
+            Stay consistent with your routine
+          </h1>
+        </div>
 
-        <h1 className="text-3xl font-bold text-gray-800 mb-6">Progress Tracker</h1>
-
-        {/* ── Section A: Streak & Stats ──────────────────────────────────────── */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-rose-100 mb-6">
-          <div className="text-center mb-5">
-            <p className="text-5xl font-bold text-gray-800">🔥 {streak}</p>
-            <p className="text-gray-500 font-medium mt-1">day streak</p>
-            <p className="text-gray-400 text-sm mt-1">{totalDays} total days tracked</p>
+        <div className="mb-6 rounded-[28px] border border-[#f2e2e8] bg-white/90 p-5 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6">
+          <div className="text-center">
+            <p className="text-5xl font-semibold tracking-[-0.04em] text-[#4a3b40]">🔥 {streak}</p>
+            <p className="mt-1 text-sm font-medium text-[#8f7d81]">day streak</p>
+            <p className="mt-1 text-sm text-[#a28a92]">{totalDays} total days tracked</p>
           </div>
 
-          {/* Milestone badges */}
-          <div className="flex gap-3 justify-center">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             {MILESTONES.map(m => (
               <div
                 key={m}
-                className={`flex flex-col items-center px-5 py-3 rounded-xl ${
+                className={`flex flex-col items-center rounded-[18px] px-4 py-3 transition-all duration-200 ${
                   streak >= m
-                    ? 'bg-pink-100 text-pink-600'
-                    : 'bg-gray-100 text-gray-400'
+                    ? 'bg-[#f4e8eb] text-[#8f6a77] shadow-[0_8px_18px_-14px_rgba(194,133,156,0.85)]'
+                    : 'bg-[#f7f3f4] text-[#b6a9af]'
                 }`}
               >
                 <span className="text-2xl">{streak >= m ? '🏅' : '⬜'}</span>
-                <span className="text-xs font-semibold mt-1">{m} days</span>
+                <span className="mt-1 text-xs font-semibold">{m} days</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* ── Section B: Today's Checklist ───────────────────────────────────── */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-rose-100 mb-6">
-          <h2 className="text-lg font-bold text-gray-800 mb-4">☀️ Morning Routine</h2>
+        <div className="mb-6 rounded-[28px] border border-[#f2e2e8] bg-white/90 p-5 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold text-[#4a3b40]">☀️ Morning Routine</h2>
 
-          <div className="flex flex-col gap-3 mb-6">
+          <div className="mb-6 flex flex-col gap-3">
             {morningSteps.map((step, i) => {
               const id = `morning-${i}`;
               const done = todayChecked.includes(id);
               return (
-                <label key={id} className="flex items-center gap-3 cursor-pointer select-none">
+                <label key={id} className="flex cursor-pointer items-center gap-3 select-none rounded-[18px] bg-[#fffafc] px-3 py-3 transition-all duration-200 hover:bg-[#fff7fb]">
                   <input
                     type="checkbox"
                     checked={done}
                     onChange={() => toggleCheck(id)}
-                    className="accent-pink-500 w-5 h-5 flex-shrink-0"
+                    className="h-5 w-5 flex-shrink-0 rounded accent-[#d98fa8]"
                   />
-                  <span className={`text-gray-700 ${done ? 'line-through text-gray-400' : ''}`}>
+                  <span className={`text-sm text-[#5e4a4f] ${done ? 'text-[#a08a92] line-through' : ''}`}>
                     {step.product || step.type || step.name || `Step ${i + 1}`}
                   </span>
                 </label>
@@ -197,21 +204,21 @@ export default function Tracker() {
             })}
           </div>
 
-          <h2 className="text-lg font-bold text-gray-800 mb-4">🌙 Night Routine</h2>
+          <h2 className="mb-4 text-lg font-semibold text-[#4a3b40]">🌙 Night Routine</h2>
 
           <div className="flex flex-col gap-3">
             {nightSteps.map((step, i) => {
               const id = `evening-${i}`;
               const done = todayChecked.includes(id);
               return (
-                <label key={id} className="flex items-center gap-3 cursor-pointer select-none">
+                <label key={id} className="flex cursor-pointer items-center gap-3 select-none rounded-[18px] bg-[#fffafc] px-3 py-3 transition-all duration-200 hover:bg-[#fff7fb]">
                   <input
                     type="checkbox"
                     checked={done}
                     onChange={() => toggleCheck(id)}
-                    className="accent-pink-500 w-5 h-5 flex-shrink-0"
+                    className="h-5 w-5 flex-shrink-0 rounded accent-[#d98fa8]"
                   />
-                  <span className={`text-gray-700 ${done ? 'line-through text-gray-400' : ''}`}>
+                  <span className={`text-sm text-[#5e4a4f] ${done ? 'text-[#a08a92] line-through' : ''}`}>
                     {step.product || step.type || step.name || `Step ${i + 1}`}
                   </span>
                 </label>
@@ -220,23 +227,21 @@ export default function Tracker() {
           </div>
         </div>
 
-        {/* ── Section C: Skin Rating ─────────────────────────────────────────── */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-rose-100 mb-6">
-          <h2 className="text-lg font-bold text-gray-800 mb-4">
+        <div className="mb-6 rounded-[28px] border border-[#f2e2e8] bg-white/90 p-5 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6">
+          <h2 className="mb-4 text-lg font-semibold text-[#4a3b40]">
             How does your skin feel today?
           </h2>
 
-          {/* Emoji buttons */}
-          <div className="flex gap-2 justify-center mb-4">
+          <div className="mb-4 flex flex-wrap justify-center gap-2">
             {RATINGS.map(({ val, emoji, label }) => (
               <button
                 key={val}
                 onClick={() => setSkinRating(val)}
                 title={label}
-                className={`text-3xl p-2 rounded-xl transition-all duration-150 ${
+                className={`rounded-[18px] p-2 text-3xl transition-all duration-200 ${
                   skinRating === val
-                    ? 'scale-125 bg-pink-100 ring-2 ring-pink-400'
-                    : 'opacity-50 hover:opacity-100 hover:scale-110'
+                    ? 'scale-110 bg-[#f4e8eb] shadow-[0_10px_24px_-16px_rgba(194,133,156,0.85)]'
+                    : 'bg-[#fbf5f7] opacity-75 hover:scale-105 hover:opacity-100'
                 }`}
               >
                 {emoji}
@@ -244,39 +249,36 @@ export default function Tracker() {
             ))}
           </div>
 
-          {/* Rating label */}
           {skinRating > 0 && (
-            <p className="text-center text-pink-500 font-semibold text-sm mb-3">
+            <p className="mb-3 text-center text-sm font-semibold text-[#c08a9c]">
               {RATINGS.find(r => r.val === skinRating)?.label}
             </p>
           )}
 
-          {/* Notes textarea */}
           <textarea
             value={notes}
             onChange={e => setNotes(e.target.value)}
             placeholder="Optional note about your skin today..."
             rows={3}
-            className="w-full border border-gray-200 rounded-xl p-3 text-sm text-gray-700 resize-none focus:outline-none focus:border-pink-400 transition"
+            className="w-full resize-none rounded-[18px] border border-[#ead7dd] bg-[#fffafc] p-3 text-sm text-[#5e4a4f] outline-none transition-all duration-200 placeholder:text-[#b39da4] focus:border-[#d5a5b8] focus:ring-2 focus:ring-[#f3dbe5]"
           />
 
           <button
             onClick={saveRating}
             disabled={skinRating === 0}
-            className="mt-3 w-full bg-pink-500 hover:bg-pink-600 disabled:opacity-40 text-white py-3 rounded-full font-semibold transition"
+            className="mt-3 w-full rounded-full bg-gradient-to-r from-pink-500 to-pink-400 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(236,72,153,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:from-pink-600 hover:to-pink-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
           >
             {savedMsg ? '✓ Saved!' : 'Save Rating'}
           </button>
         </div>
 
-        {/* View charts */}
         <button
+          type="button"
           onClick={() => navigate('/charts')}
-          className="w-full py-3 border-2 border-pink-300 text-pink-500 hover:bg-pink-50 rounded-full font-semibold transition"
+          className="w-full rounded-full border border-pink-200 bg-pink-50 py-3 text-sm font-semibold text-pink-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-400 hover:bg-pink-100 active:scale-[0.99]"
         >
           View Progress Charts →
         </button>
-
       </div>
     </div>
   );

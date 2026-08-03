@@ -137,70 +137,90 @@ export default function Quiz() {
 };
 
   return (
-    <div className="min-h-screen bg-rose-50 px-4 py-8">
-      <div className="max-w-xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-b from-[#fffafc] via-[#fff7f3] to-[#f7f2ee] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto max-w-2xl">
+        <div className="rounded-[30px] border border-[#f2e2e8] bg-white/90 p-4 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6 lg:p-8">
+          <div className="mb-6 sm:mb-8">
+            <div className="mb-3 flex items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#b3959f]">
+              <span>SkinSync Quiz</span>
+              <span>{Math.round(((step + 1) / STEPS.length) * 100)}%</span>
+            </div>
 
-        {/* Progress bar */}
-        <div className="mb-8">
-          <div className="flex justify-between text-sm text-gray-400 mb-2">
-            <span>Step {step + 1} of {STEPS.length}</span>
-            <span>{Math.round(((step + 1) / STEPS.length) * 100)}%</span>
+            <div className="mb-3 flex items-center justify-between text-sm text-[#8b6f77]">
+              <span>Step {step + 1} of {STEPS.length}</span>
+              <span className="font-medium">{current.multi ? 'Multi-select' : 'Single-choice'}</span>
+            </div>
+
+            <div className="h-2 overflow-hidden rounded-full bg-[#f6e7ec]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#eec8d5] via-[#e8c9d6] to-[#d1e6d8] transition-all duration-500 ease-out"
+                style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+              />
+            </div>
           </div>
-          <div className="h-2 bg-pink-100 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-pink-500 rounded-full transition-all duration-500"
-              style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
-            />
+
+          <div className="mb-6 sm:mb-8">
+            <h2 className="mb-2 text-2xl font-semibold tracking-[-0.02em] text-[#4a3b40] sm:text-[2rem]">
+              {current.title}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#8f7d81] sm:text-[15px]">
+              {current.subtitle}
+            </p>
           </div>
-        </div>
 
-        {/* Step heading */}
-        <h2 className="text-2xl font-bold text-gray-800 mb-1">{current.title}</h2>
-        <p className="text-gray-500 text-sm mb-6">{current.subtitle}</p>
+          <div className="mb-8 flex flex-col gap-3">
+            {current.options.map(opt => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => handleOptionClick(opt.value)}
+                className={`group relative flex items-start gap-3 rounded-[22px] p-3 text-left transition-all duration-300 ease-out sm:gap-4 sm:p-4 ${
+                  isSelected(opt.value)
+                    ? 'scale-[1.01] border border-[#d5a5b8] bg-[#fff7fa] shadow-[0_12px_28px_-18px_rgba(194,133,156,0.8)]'
+                    : 'border border-[#f1e2e7] bg-white hover:-translate-y-0.5 hover:border-[#dfbfd1] hover:shadow-[0_12px_28px_-20px_rgba(194,133,156,0.75)]'
+                }`}
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#f8edf2] text-2xl shadow-inner shadow-white sm:h-14 sm:w-14">
+                  {opt.icon}
+                </span>
 
-        {/* Option cards */}
-        <div className="flex flex-col gap-3 mb-8">
-          {current.options.map(opt => (
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <p className="text-[15px] font-semibold text-[#4f3c41] sm:text-base">
+                    {opt.value}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#9a848b]">
+                    {opt.desc}
+                  </p>
+                </div>
+
+                {isSelected(opt.value) && (
+                  <span className="ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#dce8dd] text-base font-semibold text-[#6f8e71] shadow-sm">
+                    ✓
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
             <button
-              key={opt.value}
-              onClick={() => handleOptionClick(opt.value)}
-              className={`flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all duration-150 ${
-                isSelected(opt.value)
-                  ? 'border-pink-500 bg-pink-50 shadow-sm'
-                  : 'border-gray-200 bg-white hover:border-pink-300'
-              }`}
+              type="button"
+              onClick={handleBack}
+              disabled={step === 0}
+              className="flex-1 rounded-full border border-pink-200 bg-pink-50 py-3 text-sm font-semibold text-pink-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-pink-400 hover:bg-pink-100 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <span className="text-2xl flex-shrink-0">{opt.icon}</span>
-              <div>
-                <p className="font-semibold text-gray-800">{opt.value}</p>
-                <p className="text-sm text-gray-500 mt-0.5">{opt.desc}</p>
-              </div>
-              {/* Checkmark for selected */}
-              {isSelected(opt.value) && (
-                <span className="ml-auto text-pink-500 font-bold text-lg">✓</span>
-              )}
+              Back
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={!canGoNext()}
+              className="flex-1 rounded-full bg-gradient-to-r from-pink-500 to-pink-400 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(236,72,153,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:from-pink-600 hover:to-pink-500 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              {step === STEPS.length - 1 ? 'Generate My Routine ✨' : 'Next →'}
+            </button>
+          </div>
         </div>
-
-        {/* Navigation buttons */}
-        <div className="flex gap-3">
-          <button
-            onClick={handleBack}
-            disabled={step === 0}
-            className="flex-1 py-3 rounded-full border-2 border-gray-200 text-gray-600 font-semibold disabled:opacity-30 hover:border-gray-300 transition"
-          >
-            Back
-          </button>
-          <button
-            onClick={handleNext}
-            disabled={!canGoNext()}
-            className="flex-1 py-3 rounded-full bg-pink-500 text-white font-semibold disabled:opacity-40 hover:bg-pink-600 transition"
-          >
-            {step === STEPS.length - 1 ? 'Generate My Routine ✨' : 'Next →'}
-          </button>
-        </div>
-
       </div>
     </div>
   );

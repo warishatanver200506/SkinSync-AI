@@ -56,9 +56,9 @@ function StreakHeatmap() {
       const dateStr = date.toISOString().split('T')[0];
       const entry   = JSON.parse(localStorage.getItem(`skinsync_progress_${dateStr}`) || 'null');
 
-      let color = 'bg-gray-100';
-      if (entry?.completed)             color = 'bg-green-400';
-      else if (entry?.checked?.length > 0) color = 'bg-pink-300';
+      let color = 'bg-[#f6f2f3]';
+      if (entry?.completed)             color = 'bg-[#b8d5ba]';
+      else if (entry?.checked?.length > 0) color = 'bg-[#e9c7d4]';
 
       return { color, dateStr };
     });
@@ -66,11 +66,11 @@ function StreakHeatmap() {
 
   return (
     <div className="overflow-x-auto">
-      <div className="flex gap-1.5 min-w-max">
+      <div className="flex min-w-max gap-1.5">
         {/* Day labels column */}
-        <div className="flex flex-col gap-1.5 mr-1">
+        <div className="mr-1 flex flex-col gap-1.5">
           {DAY_LABELS.map(d => (
-            <div key={d} className="text-xs text-gray-400 h-4 w-7 flex items-center">
+            <div key={d} className="flex h-4 w-7 items-center text-[11px] text-[#a28a92]">
               {d}
             </div>
           ))}
@@ -83,7 +83,7 @@ function StreakHeatmap() {
               <div
                 key={di}
                 title={cell.dateStr}
-                className={`w-4 h-4 rounded-sm ${cell.color}`}
+                className={`h-4 w-4 rounded-[4px] ${cell.color}`}
               />
             ))}
           </div>
@@ -91,15 +91,15 @@ function StreakHeatmap() {
       </div>
 
       {/* Legend */}
-      <div className="flex gap-5 mt-3 text-xs text-gray-500">
+      <div className="mt-3 flex flex-wrap gap-4 text-xs text-[#8f7d81]">
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-green-400 inline-block" /> Full completion
+          <span className="inline-block h-3 w-3 rounded-sm bg-[#b8d5ba]" /> Full completion
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-pink-300 inline-block" /> Partial
+          <span className="inline-block h-3 w-3 rounded-sm bg-[#e9c7d4]" /> Partial
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-sm bg-gray-100 inline-block" /> No data
+          <span className="inline-block h-3 w-3 rounded-sm bg-[#f6f2f3]" /> No data
         </span>
       </div>
     </div>
@@ -127,15 +127,15 @@ export default function Charts() {
       data: {
         labels: last30.map(d => d.label),
         datasets: [{
-          label:              'Skin Rating',
-          data:               last30.map(d => d.rating),
-          borderColor:        '#ec4899',
-          backgroundColor:    'rgba(236, 72, 153, 0.1)',
-          tension:            0.4,
-          pointBackgroundColor: '#ec4899',
-          pointRadius:        4,
-          spanGaps:           true,  // connects across days with no data
-          fill:               true,
+          label: 'Skin Rating',
+          data: last30.map(d => d.rating),
+          borderColor: '#d08ca4',
+          backgroundColor: 'rgba(224, 186, 201, 0.2)',
+          tension: 0.4,
+          pointBackgroundColor: '#c987a0',
+          pointRadius: 4,
+          spanGaps: true,
+          fill: true,
         }],
       },
       options: {
@@ -145,13 +145,15 @@ export default function Charts() {
           y: {
             min: 0,
             max: 5,
-            ticks: { stepSize: 1 },
+            ticks: { stepSize: 1, color: '#8f7d81' },
+            grid: { color: 'rgba(159, 138, 147, 0.12)' },
           },
           x: {
-            // Only show every 5th label to avoid crowding
             ticks: {
               maxTicksLimit: 6,
+              color: '#8f7d81',
             },
+            grid: { display: false },
           },
         },
       },
@@ -163,12 +165,12 @@ export default function Charts() {
       data: {
         labels: last6Wks.map(w => w.label),
         datasets: [{
-          label:           'Completion %',
-          data:            last6Wks.map(w => w.percent),
-          backgroundColor: '#f9a8d4',
-          borderColor:     '#ec4899',
-          borderWidth:     2,
-          borderRadius:    8,
+          label: 'Completion %',
+          data: last6Wks.map(w => w.percent),
+          backgroundColor: '#e9c7d4',
+          borderColor: '#c987a0',
+          borderWidth: 2,
+          borderRadius: 8,
         }],
       },
       options: {
@@ -178,7 +180,15 @@ export default function Charts() {
           y: {
             min: 0,
             max: 100,
-            ticks: { callback: v => v + '%' },
+            ticks: {
+              callback: v => v + '%',
+              color: '#8f7d81',
+            },
+            grid: { color: 'rgba(159, 138, 147, 0.12)' },
+          },
+          x: {
+            ticks: { color: '#8f7d81' },
+            grid: { display: false },
           },
         },
       },
@@ -193,32 +203,37 @@ export default function Charts() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-rose-50 px-4 py-8">
-      <div className="max-w-2xl mx-auto">
-
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">Progress Charts</h1>
+    <div className="min-h-screen bg-gradient-to-b from-[#fffafc] via-[#fff7f3] to-[#f7f2ee] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-6">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#b3959f]">
+            Progress Insights
+          </span>
+          <h1 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-[#4a3b40] sm:text-[2rem]">
+            Progress Charts
+          </h1>
+        </div>
 
         {/* Chart 1: Line chart */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-rose-100 mb-6">
-          <h2 className="text-lg font-bold text-gray-800 mb-1">📈 30-Day Skin Rating</h2>
-          <p className="text-gray-400 text-sm mb-4">How your skin has felt each day</p>
+        <div className="mb-6 rounded-[28px] border border-[#f2e2e8] bg-white/90 p-5 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6">
+          <h2 className="mb-1 text-lg font-semibold text-[#4a3b40]">📈 30-Day Skin Rating</h2>
+          <p className="mb-4 text-sm text-[#9a848b]">How your skin has felt each day</p>
           <canvas ref={lineRef} />
         </div>
 
         {/* Chart 2: Bar chart */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-rose-100 mb-6">
-          <h2 className="text-lg font-bold text-gray-800 mb-1">📊 Weekly Completion</h2>
-          <p className="text-gray-400 text-sm mb-4">How consistently you followed your routine</p>
+        <div className="mb-6 rounded-[28px] border border-[#f2e2e8] bg-white/90 p-5 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6">
+          <h2 className="mb-1 text-lg font-semibold text-[#4a3b40]">📊 Weekly Completion</h2>
+          <p className="mb-4 text-sm text-[#9a848b]">How consistently you followed your routine</p>
           <canvas ref={barRef} />
         </div>
 
         {/* Chart 3: Heatmap */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-rose-100">
-          <h2 className="text-lg font-bold text-gray-800 mb-1">📅 Streak Calendar</h2>
-          <p className="text-gray-400 text-sm mb-4">Last 12 weeks at a glance</p>
+        <div className="rounded-[28px] border border-[#f2e2e8] bg-white/90 p-5 shadow-[0_18px_60px_-28px_rgba(190,133,154,0.65)] backdrop-blur-sm sm:p-6">
+          <h2 className="mb-1 text-lg font-semibold text-[#4a3b40]">📅 Streak Calendar</h2>
+          <p className="mb-4 text-sm text-[#9a848b]">Last 12 weeks at a glance</p>
           <StreakHeatmap />
         </div>
-
       </div>
     </div>
   );
